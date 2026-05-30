@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nado-malhaeyo-aac-v1';
+const CACHE_NAME = 'nado-malhaeyo-aac-v3';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', event => {

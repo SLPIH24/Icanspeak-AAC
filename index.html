@@ -61,7 +61,7 @@ h1{margin:2px 0 0;font-size:24px;line-height:1.1}
 @media (orientation:portrait){.app,.float-btn{display:none}.rotate-warning{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:22px;font-weight:900;line-height:1.5}}
 @media (max-height:650px){h1{font-size:22px}.emoji{font-size:40px}.choice-grid .emoji{font-size:42px}.label{font-size:18px}.choice-grid .label{font-size:16px}.display{font-size:20px;min-height:78px}}
 </style>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="./manifest.json">
 </head>
 <body>
 
@@ -422,14 +422,7 @@ function exportSavedSessionsExcel(){
     });
   });
 
-  const excelHtml=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;font-family:Arial,sans-serif}th{background:#e2e8f0;font-weight:bold}th,td{border:1px solid #94a3b8;padding:6px 10px;text-align:center}.sheet-title{font-size:18px;font-weight:bold;background:#f8fafc}</style></head><body><table><tr><td class="sheet-title" colspan="7">회기 요약</td></tr><tr><th>날짜</th><th>저장시간</th><th>전체기록수</th><th>자발표현</th><th>촉구후표현</th><th>NR</th><th>자발표현률</th></tr>${summaryRows}</table><br><br><table><tr><td class="sheet-title" colspan="5">상세 기록</td></tr><tr><th>날짜</th><th>순번</th><th>시간</th><th>표현</th><th>기록유형</th></tr>${detailRows}</table><script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
-</script>
-</body></html>`;
+  const excelHtml=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;font-family:Arial,sans-serif}th{background:#e2e8f0;font-weight:bold}th,td{border:1px solid #94a3b8;padding:6px 10px;text-align:center}.sheet-title{font-size:18px;font-weight:bold;background:#f8fafc}</style></head><body><table><tr><td class="sheet-title" colspan="7">회기 요약</td></tr><tr><th>날짜</th><th>저장시간</th><th>전체기록수</th><th>자발표현</th><th>촉구후표현</th><th>NR</th><th>자발표현률</th></tr>${summaryRows}</table><br><br><table><tr><td class="sheet-title" colspan="5">상세 기록</td></tr><tr><th>날짜</th><th>순번</th><th>시간</th><th>표현</th><th>기록유형</th></tr>${detailRows}</table></body></html>`;
 
   const blob=new Blob(["\ufeff"+excelHtml],{type:"application/vnd.ms-excel;charset=utf-8;"});
   const url=URL.createObjectURL(blob);
@@ -447,6 +440,14 @@ renderTabs();
 renderButtons();
 renderChoices();
 renderLogs();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
