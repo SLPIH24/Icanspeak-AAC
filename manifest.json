@@ -1,0 +1,12 @@
+{
+  "name": "나도 말해요 AAC",
+  "short_name": "나도 말해요",
+  "description": "자발화가 어려운 아동을 위한 AAC 기반 상호작용 앱",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "icons": []
+}
